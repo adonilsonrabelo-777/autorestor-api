@@ -41,7 +41,7 @@ Antes de iniciar, instale:
 Clone o repositório:
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/adonilsonrabelo-777/autorestor-api.git
 ```
 
 Entre na pasta:
@@ -358,21 +358,18 @@ A redefinição altera a senha do usuário. Portanto, execute esse teste conscie
 
 ```text
 autorestor-api/
-├── prisma/
-│   ├── migrations/
-│   ├── schema.prisma
-│   └── dev.db
 ├── postman/
 │   └── AutoRestor.postman_collection.json
+├── prisma/
+│   ├── migrations/
+│   └── schema.prisma
 ├── src/
 │   ├── config/
 │   ├── controllers/
 │   ├── middlewares/
 │   ├── routes/
-│   ├── services/
 │   ├── validators/
 │   └── server.js
-├── .env
 ├── .env.example
 ├── .gitignore
 ├── package.json
