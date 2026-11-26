@@ -1,0 +1,145 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// =====================================
+// 1. USUARIOS DO SISTEMA
+// =====================================
+
+model Usuario {
+  id          String   @id @default(cuid())
+  nome        String
+  email       String   @unique
+  senhaHash   String
+  perfil      String   @default("ADMIN")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  tokensRecuperacao TokenRecuperacao[]
+}
+
+// =====================================
+// 2. TOKENS DE RECUPERAÇÃO DE SENHA
+// =====================================
+
+model TokenRecuperacao {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  usuarioId String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  
+
+  @@index([usuarioId])
+}
+
+// =====================================
+// 3. CLIENTES
+// =====================================
+
+model Cliente {
+  id       String  @id @default(cuid())
+  nome     String
+  telefone String
+  email    String?
+  cpfCnpj  String? @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  veiculos Veiculo[]
+}
+
+// =====================================
+// 4. VEÍCULOS
+// =====================================
+
+model Veiculo {
+  id          String  @id @default(cuid())
+  idCliente   String
+  marca       String
+  modelo      String
+  ano         Int?
+  placa       String  @unique
+  cor         String?
+  qrCodeHash  String  @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+cliente Cliente @relation(fields: [idCliente], references: [id], onDelete: Restrict)
+  
+
+  ordensServico OrdemServico[]
+
+  @@index([idCliente])
+}
+
+// =====================================
+// 5. ORDENS DE SERVIÇO
+// =====================================
+
+model OrdemServico {
+  id             String   @id @default(cuid())
+  idVeiculo      String
+  dataInicio     DateTime @default(now())
+  dataPrevisao   DateTime?
+  status         String   @default("ABERTA")
+  descricaoGeral String
+  visivelPublicamente Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+veiculo Veiculo @relation(fields: [idVeiculo], references: [id], onDelete: Restrict)
+
+  etapas EtapaRestauracao[]
+
+  @@index([idVeiculo])
+  @@index([status])
+}
+
+// =====================================
+// 6. ETAPAS DE RESTAURAÇÃO
+// =====================================
+
+model EtapaRestauracao {
+  id          String   @id @default(cuid())
+  idOs        String
+  titulo      String
+  descricao   String
+  dataRegistro DateTime @default(now())
+  visivelPublicamente Boolean @default(false)
+
+ordemServico OrdemServico @relation(fields: [idOs], references: [id], onDelete: Cascade)
+
+  midias MidiaEtapa[]
+
+  @@index([idOs])
+}
+
+// =====================================
+// 7. MÍDIAS DAS ETAPAS
+// =====================================
+
+model MidiaEtapa {
+  id         String   @id @default(cuid())
+  idEtapa    String
+  urlArquivo String
+  tipo       String
+  dataUpload DateTime @default(now())
+  visivelPublicamente Boolean @default(false)
+
+etapa EtapaRestauracao @relation(fields: [idEtapa], references: [id], onDelete: Cascade)
+
+  @@index([idEtapa])
+}
