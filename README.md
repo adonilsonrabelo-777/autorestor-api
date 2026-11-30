@@ -1,14 +1,14 @@
 # AutoRestor API
 
-API REST da plataforma **AutoRestor**, desenvolvida como atividade acadêmica da disciplina Programação para Web II.
+A API REST da plataforma AutoRestor foi desenvolvida como atividade acadêmica da disciplina Programação para Web II, tendo como base a documentação do projeto de software elaborado na disciplina Elaboração e Gestão de Projetos. O projeto foi apresentado no Seminário Tech pela equipe composta pelos estudantes Adonilson Rabelo dos Santos, Adelar Paulo Kuhn Filho e Maristela Francisco de Carvalho, sob o título “PAJÉ SOLDAS & SERVIÇOS AUTOMOTIVOS: Plataforma Web para Gestão e Documentação Digital de Restaurações Automotivas (AutoRestor)”.
 
 ## 1. Identificação
 
-- **Projeto:** AutoRestor
-- **Aluno:** Adonilson Rabelo dos Santos
-- **Professor:** Bruno Bandeira Fernandes
-- **Disciplina:** Programação para Web II
-- **Projeto de origem:** PAJÉ SOLDAS & SERVIÇOS AUTOMOTIVOS – PROJETO
+- **Projeto:** AutoRestor.
+- **Alunos:** Adonilson Rabelo dos Santos, Adelar Paulo Kuhn Filho e Maristela Francisco de Carvalho.
+- **Professor:** Bruno Bandeira Fernandes.
+- **Disciplina:** Programação para Web II.
+- **Projeto de origem:** PAJÉ SOLDAS & SERVIÇOS AUTOMOTIVOS – PROJETO.
 
 ## 2. Objetivo
 
